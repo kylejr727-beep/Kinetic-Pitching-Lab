@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIC // Baseball Pitching Biomechanics & Skeletal Kinematics</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono for telemetry data -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        lab: {
+                            950: '#060911',
+                            900: '#0b101d',
+                            800: '#131b2e',
+                            700: '#1e2942',
+                            cyan: '#00f0ff',
+                            amber: '#ffb703',
+                            crimson: '#ff2a5f',
+                            emerald: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for medical/biomechanical grid & glowing telemetry */
+        body {
+            background-color: #060911;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+        }
+        .glow-text-cyan {
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+        }
+        /* Custom range slider styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #00f0ff;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 12px #00f0ff;
+            border: 2px solid #060911;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #1e2942;
+            border-radius: 2px;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-lab-cyan selection:text-lab-950">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-lab-950/85 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-lab-cyan/10 border border-lab-cyan/40 flex items-center justify-center text-lab-cyan">
+                        <i class="fa-solid fa-bone text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-mono font-bold tracking-wider text-white text-lg">KINETIC<span class="text-lab-cyan">.LAB</span></span>
+                        <span class="hidden sm:inline-block ml-2 text-xs font-mono text-slate-400 border-l border-slate-700 pl-2">PITCHING BIOMECHANICS</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#simulator" class="hover:text-lab-cyan transition-colors">Skeletal Lab</a>
+                    <a href="#kinetic-chain" class="hover:text-lab-cyan transition-colors">Kinetic Chain</a>
+                    <a href="#forces" class="hover:text-lab-cyan transition-colors">Physics & Torque</a>
+                </div>
+                <a href="pitching_biomechanics_skeletal_kinematics_display.html" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-lab-cyan/10 hover:bg-lab-cyan/20 text-lab-cyan border border-lab-cyan/40 text-xs font-mono font-semibold transition-all">
+                    CLASSROOM DISPLAY ↗
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-800/60 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lab-800/90 border border-slate-700 text-xs font-mono text-lab-cyan mb-6">
+                    <span class="w-2 h-2 rounded-full bg-lab-cyan animate-pulse"></span>
+                    HUMAN KINEMATICS // 7,500°/SEC ANGULAR VELOCITY
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+                    The Violent Perfection of the <span class="text-transparent bg-clip-text bg-gradient-to-r from-lab-cyan to-blue-400 glow-text-cyan">Baseball Pitch</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-400 leading-relaxed mb-8">
+                    Throwing a 100 MPH fastball requires the fastest human rotational motion ever recorded. Explore the synchronized skeletal alignment, elastic torque, and kinetic energy transfer from the ground up.
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="p-4 rounded-xl bg-lab-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400 mb-1">INTERNAL ROTATION</div>
+                        <div class="text-xl sm:text-2xl font-mono font-bold text-lab-cyan">7,510°/s</div>
+                        <div class="text-[11px] text-slate-500 mt-1">Fastest human joint speed</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-lab-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400 mb-1">ELBOW VALGUS TORQUE</div>
+                        <div class="text-xl sm:text-2xl font-mono font-bold text-lab-crimson">~120 Nm</div>
+                        <div class="text-[11px] text-slate-500 mt-1">Near UCL tensile limit</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-lab-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400 mb-1">STRIDE GROUND FORCE</div>
+                        <div class="text-xl sm:text-2xl font-mono font-bold text-lab-amber">2.5x BW</div>
+                        <div class="text-[11px] text-slate-500 mt-1">Lead-leg braking impulse</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-lab-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400 mb-1">DELIVERY DURATION</div>
+                        <div class="text-xl sm:text-2xl font-mono font-bold text-lab-emerald">0.145 s</div>
+                        <div class="text-[11px] text-slate-500 mt-1">Foot strike to ball release</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Interactive Skeletal Kinematics Simulator -->
+    <section id="simulator" class="py-12 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <i class="fa-solid fa-skull text-lab-cyan"></i>
+                        Interactive Skeletal Kinematics Lab
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Scrub through the delivery timeline or select a biomechanical phase to inspect bone angles, force vectors, and joint stress.
+                    </p>
+                </div>
+
+                <!-- View Mode Toggles -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2 bg-lab-900 p-1.5 rounded-xl border border-slate-800">
+                    <button id="skeletalViewBtn" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-cyan/20 text-lab-cyan border border-lab-cyan/40 transition-all">
+                        <i class="fa-solid fa-person-rays mr-1.5"></i>Skeletal
+                    </button>
+                        <button id="degromVideoBtn" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-800 text-slate-300 border border-slate-700 hover:border-slate-500 transition-all">
+                            deGrom Video
+                        </button>
+                        <button id="coleVideoBtn" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-800 text-slate-300 border border-slate-700 hover:border-slate-500 transition-all">
+                            Cole Video
+                    </button>
+                    </div>
+                    <div id="analysisToggles" class="flex flex-wrap items-center gap-2 bg-lab-900 p-1.5 rounded-xl border border-slate-800">
+                    <button id="toggleVectorsBtn" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-cyan/20 text-lab-cyan border border-lab-cyan/40 transition-all">
+                        <i class="fa-solid fa-arrows-up-down-left-right mr-1.5"></i>Force Vectors: ON
+                    </button>
+                    <button id="toggleAnglesBtn" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-800 text-slate-300 border border-slate-700 hover:border-slate-500 transition-all">
+                        <i class="fa-solid fa-compass-drafting mr-1.5"></i>Joint Angles: ON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Lab Workspace Grid -->
+            <div id="labWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left 8 Columns: Interactive Skeletal Canvas & Scrubber -->
+                <div id="simulatorDisplay" class="lg:col-span-8 flex flex-col bg-lab-900 rounded-2xl border border-slate-800 overflow-hidden glow-cyan">
+                    <!-- Top Canvas Telemetry Overlay Bar -->
+                    <div id="canvasTelemetryBar" class="flex flex-wrap items-center justify-between px-4 py-3 bg-lab-950/70 border-b border-slate-800 text-xs font-mono">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2 py-0.5 rounded bg-lab-cyan/10 text-lab-cyan border border-lab-cyan/30" id="phaseBadge">PHASE 01</span>
+                            <span class="text-white font-semibold" id="canvasPhaseTitle">WIND-UP & BALANCE POINT</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-slate-400 mt-1 sm:mt-0">
+                            <span>TIME: <strong class="text-white" id="timeReadout">-0.85s</strong></span>
+                            <span>BALL VEL: <strong class="text-lab-cyan" id="velocityReadout">0 MPH</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Canvas Container -->
+                    <div id="canvasContainer" class="relative w-full h-[380px] sm:h-[460px] bg-gradient-to-b from-lab-950 via-lab-900 to-lab-950 cursor-ew-resize select-none">
+                        <canvas id="skeletonCanvas"></canvas>
+                        <div id="pitchVideoStage" class="hidden absolute inset-0 z-10 bg-black">
+                            <video id="pitchVideoPlayer" class="hidden w-full h-full object-contain" controls playsinline preload="none">
+                                Your browser does not support embedded video playback.
+                            </video>
+                            <div id="pitchVideoTitle" class="absolute top-3 left-3 px-3 py-1.5 rounded bg-lab-950/85 text-white text-xs font-mono pointer-events-none"></div>
+                            <div id="pitchVideoError" class="hidden absolute bottom-3 left-3 right-3 px-3 py-2 rounded bg-lab-950/90 text-white text-xs font-mono" role="alert">
+                                Could not load the video. Keep the matching MP4 file in the same folder as this page.
+                            </div>
+                        </div>
+                        
+                        <!-- Legend Overlay -->
+                        <div id="skeletalLegend" class="absolute bottom-3 left-3 bg-lab-950/85 backdrop-blur-sm border border-slate-800/90 rounded-lg p-2.5 text-[11px] font-mono space-y-1.5 pointer-events-none">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-0.5 bg-slate-200 inline-block"></span>
+                                <span class="text-slate-300">Skeletal Structure (Cranium, Spine, Limbs)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-lab-cyan inline-block"></span>
+                                <span class="text-slate-300">Kinetic Energy Peak</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-lab-crimson inline-block"></span>
+                                <span class="text-slate-300">High Torque / Strain Zone</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Hint -->
+                        <div id="skeletalHint" class="absolute top-3 right-3 text-[11px] font-mono text-slate-500 bg-lab-950/70 px-2.5 py-1 rounded border border-slate-800/80 pointer-events-none">
+                            <i class="fa-solid fa-hand-pointer mr-1"></i>                                                         Drag canvas or slider
+                        </div>
+                    </div>
+
+                    <!-- Playback & Timeline Controls -->
+                    <div id="timelineControls" class="p-4 sm:p-5 bg-lab-950 border-t border-slate-800 space-y-4">
+                        <div class="flex items-center gap-4">
+                            <button id="playPauseBtn" class="w-11 h-11 rounded-xl bg-lab-cyan text-lab-950 hover:bg-cyan-300 flex items-center justify-center font-bold transition-all shrink-0 shadow-lg shadow-lab-cyan/20" aria-label="Play or Pause Animation">
+                                <i class="fa-solid fa-play text-base" id="playPauseIcon"></i>
+                            </button>
+                            
+                            <div class="flex-1">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-400 mb-1.5">
+                                    <span>WIND-UP</span>
+                                    <span>STRIDE</span>
+                                    <span>MER (LAYBACK)</span>
+                                    <span>RELEASE</span>
+                                    <span>FOLLOW-THROUGH</span>
+                                </div>
+                                <input type="range" id="timelineSlider" min="0" max="100" step="0.2" value="0" class="w-full">
+                            </div>
+
+                            <button id="speedBtn" class="px-3 py-2 rounded-lg bg-lab-800 hover:bg-lab-700 text-xs font-mono text-slate-200 border border-slate-700 shrink-0">
+                                0.5x SLO-MO
+                            </button>
+                        </div>
+
+                        <!-- Quick Phase Selector Buttons -->
+                        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 pt-1">
+                            <button data-phase="0" class="phase-btn active px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-cyan/15 border border-lab-cyan text-white transition-all">
+                                <div class="text-[10px] text-lab-cyan">01 // 0%</div>
+                                <div class="font-semibold truncate">Balance Pt</div>
+                            </button>
+                            <button data-phase="22" class="phase-btn px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-900 border border-slate-800 text-slate-400 hover:border-slate-600 transition-all">
+                                <div class="text-[10px] text-slate-500">02 // 22%</div>
+                                <div class="font-semibold truncate">Stride Drive</div>
+                            </button>
+                            <button data-phase="45" class="phase-btn px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-900 border border-slate-800 text-slate-400 hover:border-slate-600 transition-all">
+                                <div class="text-[10px] text-slate-500">03 // 45%</div>
+                                <div class="font-semibold truncate">Foot Plant</div>
+                            </button>
+                            <button data-phase="66" class="phase-btn px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-900 border border-slate-800 text-slate-400 hover:border-slate-600 transition-all">
+                                <div class="text-[10px] text-slate-500">04 // 66%</div>
+                                <div class="font-semibold truncate">Max Layback</div>
+                            </button>
+                            <button data-phase="82" class="phase-btn px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-900 border border-slate-800 text-slate-400 hover:border-slate-600 transition-all">
+                                <div class="text-[10px] text-slate-500">05 // 82%</div>
+                                <div class="font-semibold truncate">Ball Release</div>
+                            </button>
+                            <button data-phase="100" class="phase-btn px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-900 border border-slate-800 text-slate-400 hover:border-slate-600 transition-all">
+                                <div class="text-[10px] text-slate-500">06 // 100%</div>
+                                <div class="font-semibold truncate">Deceleration</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 4 Columns: Live Biomechanical Telemetry & Anatomical Breakdown -->
+                <div id="telemetryPanel" class="lg:col-span-4 flex flex-col justify-between bg-lab-900 rounded-2xl border border-slate-800 p-5 sm:p-6 space-y-6">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                            <span class="text-xs font-mono uppercase tracking-wider text-lab-cyan">Anatomical Readout</span>
+                            <span class="text-xs font-mono text-slate-400" id="telemetryPercent">PROGRESS: 0%</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-white mb-2" id="detailTitle">1. Wind-Up & Balance Point</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-5" id="detailDescription">
+                            The pitcher elevates the lead femur to ~90° hip flexion, stacking the center of mass directly over the drive-leg ankle and femoral head. Potential gravitational energy is stored before linear momentum begins.
+                        </p>
+
+                        <!-- Dynamic Live Metric Bars -->
+                        <div class="space-y-4 bg-lab-950/80 p-4 rounded-xl border border-slate-800/80">
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1">
+                                    <span class="text-slate-400">HIP-SHOULDER SEPARATION</span>
+                                    <span class="text-lab-cyan font-bold" id="metricSeparation">12°</span>
+                                </div>
+                                <div class="w-full h-2 bg-lab-800 rounded-full overflow-hidden">
+                                    <div id="barSeparation" class="h-full bg-lab-cyan transition-all duration-150" style="width: 20%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1">
+                                    <span class="text-slate-400">SHOULDER EXTERNAL ROTATION</span>
+                                    <span class="text-lab-amber font-bold" id="metricShoulder">45°</span>
+                                </div>
+                                <div class="w-full h-2 bg-lab-800 rounded-full overflow-hidden">
+                                    <div id="barShoulder" class="h-full bg-lab-amber transition-all duration-150" style="width: 25%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1">
+                                    <span class="text-slate-400">ELBOW VALGUS LOAD (UCL)</span>
+                                    <span class="text-lab-crimson font-bold" id="metricTorque">15 Nm</span>
+                                </div>
+                                <div class="w-full h-2 bg-lab-800 rounded-full overflow-hidden">
+                                    <div id="barTorque" class="h-full bg-lab-crimson transition-all duration-150" style="width: 12%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1">
+                                    <span class="text-slate-400">LEAD KNEE EXTENSION FORCE</span>
+                                    <span class="text-lab-emerald font-bold" id="metricGroundForce">1.0x BW</span>
+                                </div>
+                                <div class="w-full h-2 bg-lab-800 rounded-full overflow-hidden">
+                                    <div id="barGroundForce" class="h-full bg-lab-emerald transition-all duration-150" style="width: 35%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Skeletal Focus Callout -->
+                    <div class="p-4 rounded-xl bg-lab-cyan/5 border border-lab-cyan/25">
+                        <div class="text-xs font-mono text-lab-cyan font-semibold mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-microscope"></i> KEY SKELETAL MECHANISM
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed" id="detailMechanism">
+                            Lumbar spine remains neutral while the pelvis stabilizes over the calcaneus (heel). Premature drift collapses the kinetic chain before force is generated.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Kinetic Chain Whip Sequence -->
+    <section id="kinetic-chain" class="py-16 border-t border-slate-800/80 bg-lab-950/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-mono text-lab-cyan uppercase tracking-widest">PROXIMAL-TO-DISTAL SEQUENCING</span>
+                <h2 class="text-3xl font-bold text-white mt-2 mb-4">The Kinetic Chain: Energy Summation</h2>
+                <p class="text-slate-400">
+                    A pitcher does not throw with their arm—the arm is merely the final whip. Energy is generated by pushing against the rubber, amplified through rotational segments, and transferred up the skeleton in milliseconds.
+                </p>
+            </div>
+
+            <!-- Interactive Segment Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Segment 1 -->
+                <div class="p-6 rounded-2xl bg-lab-900 border border-slate-800 hover:border-lab-cyan/50 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-8 h-8 rounded-lg bg-lab-cyan/10 text-lab-cyan font-mono font-bold flex items-center justify-center text-sm">01</span>
+                        <span class="text-xs font-mono text-slate-500">PEAK: -0.14s</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-lab-cyan transition-colors">Pelvis & Femur Drive</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Rear hip abduction and internal rotation drive the center of mass down the mound. At front foot strike, the lead femur acts as a rigid brace, halting linear travel and converting it into rotational speed.
+                    </p>
+                    <div class="pt-3 border-t border-slate-800 flex justify-between text-xs font-mono">
+                        <span class="text-slate-500">ANGULAR VEL:</span>
+                        <span class="text-white font-semibold">600 – 850 °/s</span>
+                    </div>
+                </div>
+
+                <!-- Segment 2 -->
+                <div class="p-6 rounded-2xl bg-lab-900 border border-slate-800 hover:border-lab-amber/50 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-8 h-8 rounded-lg bg-lab-amber/10 text-lab-amber font-mono font-bold flex items-center justify-center text-sm">02</span>
+                        <span class="text-xs font-mono text-slate-500">PEAK: -0.09s</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-lab-amber transition-colors">Thoracic Spine Torque</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        While the pelvis rotates toward home plate, the thoracic cage stays closed. This creates 45°–60° of <strong class="text-slate-200">hip-shoulder separation</strong>, stretching the oblique slings like a rubber band.
+                    </p>
+                    <div class="pt-3 border-t border-slate-800 flex justify-between text-xs font-mono">
+                        <span class="text-slate-500">ANGULAR VEL:</span>
+                        <span class="text-white font-semibold">1,100 – 1,350 °/s</span>
+                    </div>
+                </div>
+
+                <!-- Segment 3 -->
+                <div class="p-6 rounded-2xl bg-lab-900 border border-slate-800 hover:border-lab-crimson/50 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-8 h-8 rounded-lg bg-lab-crimson/10 text-lab-crimson font-mono font-bold flex items-center justify-center text-sm">03</span>
+                        <span class="text-xs font-mono text-slate-500">PEAK: -0.03s</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-lab-crimson transition-colors">Humerus & Scapula Layback</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        As the trunk whips forward, inertia leaves the forearm behind, forcing the glenohumeral joint into <strong class="text-slate-200">175°+ of external rotation</strong>. The ulnar collateral ligament (UCL) absorbs immense valgus stress.
+                    </p>
+                    <div class="pt-3 border-t border-slate-800 flex justify-between text-xs font-mono">
+                        <span class="text-slate-500">ANGULAR VEL:</span>
+                        <span class="text-white font-semibold">2,400 – 2,800 °/s</span>
+                    </div>
+                </div>
+
+                <!-- Segment 4 -->
+                <div class="p-6 rounded-2xl bg-lab-900 border border-slate-800 hover:border-lab-emerald/50 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-8 h-8 rounded-lg bg-lab-emerald/10 text-lab-emerald font-mono font-bold flex items-center justify-center text-sm">04</span>
+                        <span class="text-xs font-mono text-slate-500">PEAK: 0.00s</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-lab-emerald transition-colors">Radius, Ulna & Wrist Snap</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Elastic recoil snaps the humerus inward while the elbow extends from 90° to 20°. Distal phalanges impart 2,200+ RPM of backspin onto the baseball seams at the exact millisecond of release.
+                    </p>
+                    <div class="pt-3 border-t border-slate-800 flex justify-between text-xs font-mono">
+                        <span class="text-slate-500">INTERNAL ROT:</span>
+                        <span class="text-lab-cyan font-semibold">7,000+ °/s</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physics & Joint Stress Deep-Dive -->
+    <section id="forces" class="py-16 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="text-xs font-mono text-lab-crimson uppercase tracking-widest">BIOMECHANICAL LIMITS</span>
+                    <h2 class="text-3xl font-bold text-white mt-2 mb-4">Operating at the Edge of Human Anatomy</h2>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Every pitch subjects the upper extremity to forces that exceed the structural failure threshold of isolated cadaver ligaments. Pitchers survive this repeated trauma only through precise muscular timing and skeletal alignment.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-lab-900 border border-slate-800 flex gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-lab-crimson/15 text-lab-crimson flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">1,000+ Newtons of Distraction Force</h4>
+                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                    Immediately after ball release, centrifugal force tries to pull the humerus straight out of the glenoid socket. The rotator cuff and posterior deltoid must fire violently to decelerate the arm in 0.05 seconds.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-lab-900 border border-slate-800 flex gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-lab-cyan/15 text-lab-cyan flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-ruler-combined"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Lead-Leg Block & Trunk Tilt</h4>
+                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                    An extending lead knee creates a fulcrum. Without a firm front-side brace, pelvic energy leaks forward instead of catapulting the thoracic spine over the front hip.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Velocity / Force Calculator Card -->
+                <div class="bg-lab-900 rounded-2xl border border-slate-800 p-6 sm:p-8 glow-cyan">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Pitch Force & Stress Estimator</h3>
+                            <p class="text-xs text-slate-400">Adjust pitch velocity to calculate biomechanical joint loads</p>
+                        </div>
+                        <i class="fa-solid fa-calculator text-lab-cyan text-xl"></i>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <label for="mphSlider" class="text-xs font-mono text-slate-400">FASTBALL VELOCITY</label>
+                            <span class="text-3xl font-mono font-bold text-lab-cyan"><span id="mphDisplay">95</span> <span class="text-sm text-slate-400">MPH</span></span>
+                        </div>
+                        <input type="range" id="mphSlider" min="65" max="105" value="95" class="w-full">
+                        <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                            <span>65 MPH (Youth)</span>
+                            <span>85 MPH (College)</span>
+                            <span>105 MPH (Elite MLB)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-lab-950 border border-slate-800">
+                            <div class="text-[11px] font-mono text-slate-400">KINETIC ENERGY (BALL)</div>
+                            <div class="text-xl font-mono font-bold text-white mt-1" id="calcJoules">130.6 J</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">E = ½mv² (145g ball)</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-lab-950 border border-slate-800">
+                            <div class="text-[11px] font-mono text-slate-400">TIME TO HOME PLATE</div>
+                            <div class="text-xl font-mono font-bold text-lab-amber mt-1" id="calcFlightTime">0.434 s</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">60ft 6in mound distance</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-lab-950 border border-slate-800">
+                            <div class="text-[11px] font-mono text-slate-400">EST. ELBOW TORQUE</div>
+                            <div class="text-xl font-mono font-bold text-lab-crimson mt-1" id="calcValgus">108 Nm</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">Medial elbow stress</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-lab-950 border border-slate-800">
+                            <div class="text-[11px] font-mono text-slate-400">SHOULDER DISTRACTION</div>
+                            <div class="text-xl font-mono font-bold text-lab-emerald mt-1" id="calcDistraction">1,045 N</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">~235 lbs pulling force</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-8 bg-lab-950 text-center text-xs font-mono text-slate-500">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>KINETIC.LAB // BIOMECHANICAL ANALYSIS OF BASEBALL PITCHING MECHANICS</p>
+            <p class="mt-1 text-slate-600">Kinematics modeled from 3D motion-capture throwing biomechanics research.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Skeletal Canvas & Telemetry Engine -->
+    <script>
+        (function() {
+            // Canvas & DOM References
+            const canvas = document.getElementById('skeletonCanvas');
+            const ctx = canvas.getContext('2d');
+            const container = document.getElementById('canvasContainer');
+            const timelineSlider = document.getElementById('timelineSlider');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const playPauseIcon = document.getElementById('playPauseIcon');
+            const speedBtn = document.getElementById('speedBtn');
+            const skeletalViewBtn = document.getElementById('skeletalViewBtn');
+            const degromVideoBtn = document.getElementById('degromVideoBtn');
+            const coleVideoBtn = document.getElementById('coleVideoBtn');
+            const pitchVideoStage = document.getElementById('pitchVideoStage');
+            const pitchVideoPlayer = document.getElementById('pitchVideoPlayer');
+            const pitchVideoTitle = document.getElementById('pitchVideoTitle');
+            const pitchVideoError = document.getElementById('pitchVideoError');
+            const simulatorDisplay = document.getElementById('simulatorDisplay');
+            const telemetryPanel = document.getElementById('telemetryPanel');
+            const canvasTelemetryBar = document.getElementById('canvasTelemetryBar');
+            const timelineControls = document.getElementById('timelineControls');
+            const skeletalLegend = document.getElementById('skeletalLegend');
+            const skeletalHint = document.getElementById('skeletalHint');
+            const analysisToggles = document.getElementById('analysisToggles');
+            const labWorkspace = document.getElementById('labWorkspace');
+            const toggleVectorsBtn = document.getElementById('toggleVectorsBtn');
+            const toggleAnglesBtn = document.getElementById('toggleAnglesBtn');
+            const phaseBtns = document.querySelectorAll('.phase-btn');
+
+            // State Variables
+            let progress = 0; // 0 to 100
+            let isPlaying = true;
+            let playbackSpeed = 0.28; // Default smooth slow-motion
+            let speedMode = 0; // 0 = 0.5x, 1 = 0.2x, 2 = 1.0x
+            let showVectors = true;
+            let showAngles = true;
+            let viewMode = 'skeletal';
+            let isDraggingCanvas = false;
+            let lastPointerX = 0;
+
+            // Keyframes representing accurate 2D/2.5D sagittal biomechanical poses of a right-handed pitcher throwing left-to-right
+            // Coordinates are normalized relative to ground level (y=0 is mound surface, negative y is upward)
+            const keyframes = [
+                {
+                    t: 0,
+                    phaseNum: "PHASE 01",
+                    title: "1. Wind-Up & Balance Point",
+                    shortTitle: "WIND-UP & BALANCE POINT",
+                    time: "-0.85s",
+                    vel: 0,
+                    sep: 12,
+                    shoulderRot: 45,
+                    torque: 15,
+                    groundForce: 1.0,
+                    desc: "The pitcher elevates the lead femur to ~90° hip flexion, stacking the center of mass directly over the drive-leg ankle and femoral head. Potential gravitational energy is stored before linear momentum begins.",
+                    mech: "Lumbar spine remains neutral while the pelvis stabilizes over the calcaneus (heel). Premature drift collapses the kinetic chain before force is generated.",
+                    joints: {
+                        head: { x: -165, y: -182 },
+                        neck: { x: -168, y: -158 },
+                        pelvis: { x: -170, y: -96 },
+                        // Back leg (Right leg - drive leg)
+                        rHip: { x: -174, y: -96 },
+                        rKnee: { x: -168, y: -50 },
+                        rAnkle: { x: -172, y: -4 },
+                        rToe: { x: -154, y: -2 },
+                        // Lead leg (Left leg - lifted)
+                        lHip: { x: -166, y: -96 },
+                        lKnee: { x: -132, y: -102 },
+                        lAnkle: { x: -140, y: -56 },
+                        lToe: { x: -126, y: -52 },
+                        // Throwing arm (Right arm - gathered near chest/glove)
+                        rShoulder: { x: -174, y: -152 },
+                        rElbow: { x: -162, y: -120 },
+                        rWrist: { x: -142, y: -132 },
+                        // Glove arm (Left arm)
+                        lShoulder: { x: -162, y: -152 },
+                        lElbow: { x: -146, y: -122 },
+                        lWrist: { x: -138, y: -134 },
+                        ball: { x: -140, y: -134 }
+                    },
+                    stressJoints: ['rHip', 'rKnee'],
+                    energyJoints: ['pelvis']
+                },
+                {
+                    t: 22,
+                    phaseNum: "PHASE 02",
+                    title: "2. Stride & Hip-Lead Descent",
+                    shortTitle: "STRIDE & HIP-LEAD DESCENT",
+                    time: "-0.42s",
+                    vel: 8,
+                    sep: 28,
+                    shoulderRot: 65,
+                    torque: 24,
+                    groundForce: 1.4,
+                    desc: "The pelvis initiates linear translation down the mound slope while the upper torso stays counter-rotated. Both arms break synchronously from the glove—the throwing humerus abducts while the scapula retracts.",
+                    mech: "Drive femur internally rotates and loads the posterior gluteal chain, maintaining shin angle toward home plate rather than collapsing early.",
+                    joints: {
+                        head: { x: -122, y: -166 },
+                        neck: { x: -126, y: -142 },
+                        pelvis: { x: -115, y: -82 },
+                        rHip: { x: -122, y: -82 },
+                        rKnee: { x: -142, y: -40 },
+                        rAnkle: { x: -172, y: -4 },
+                        rToe: { x: -154, y: -2 },
+                        lHip: { x: -108, y: -82 },
+                        lKnee: { x: -64, y: -64 },
+                        lAnkle: { x: -58, y: -24 },
+                        lToe: { x: -40, y: -22 },
+                        rShoulder: { x: -136, y: -138 },
+                        rElbow: { x: -168, y: -116 },
+                        rWrist: { x: -182, y: -92 },
+                        lShoulder: { x: -116, y: -138 },
+                        lElbow: { x: -84, y: -124 },
+                        lWrist: { x: -62, y: -116 },
+                        ball: { x: -184, y: -90 }
+                    },
+                    stressJoints: ['rKnee', 'rAnkle'],
+                    energyJoints: ['pelvis', 'rHip']
+                },
+                {
+                    t: 45,
+                    phaseNum: "PHASE 03",
+                    title: "3. Front Foot Strike (Plant)",
+                    shortTitle: "FRONT FOOT STRIKE (PLANT)",
+                    time: "-0.145s",
+                    vel: 22,
+                    sep: 54,
+                    shoulderRot: 115,
+                    torque: 58,
+                    groundForce: 2.3,
+                    desc: "At roughly 85–90% of body height stride length, the lead calcaneus and forefoot plant firmly. The pelvis violently rotates open toward home plate while the thoracic spine remains closed, maximizing elastic torque.",
+                    mech: "Maximum Hip-Shoulder Separation (~54°) stretches the anterior obliques and latissimus dorsi, storing elastic potential energy across the ribcage.",
+                    joints: {
+                        head: { x: -44, y: -158 },
+                        neck: { x: -48, y: -135 },
+                        pelvis: { x: -42, y: -76 },
+                        rHip: { x: -52, y: -76 },
+                        rKnee: { x: -96, y: -38 },
+                        rAnkle: { x: -154, y: -4 },
+                        rToe: { x: -138, y: -2 },
+                        lHip: { x: -32, y: -76 },
+                        lKnee: { x: 8, y: -42 },
+                        lAnkle: { x: 24, y: 0 },
+                        lToe: { x: 44, y: 2 },
+                        rShoulder: { x: -62, y: -132 },
+                        rElbow: { x: -98, y: -136 },
+                        rWrist: { x: -102, y: -168 },
+                        lShoulder: { x: -34, y: -130 },
+                        lElbow: { x: 2, y: -116 },
+                        lWrist: { x: 24, y: -112 },
+                        ball: { x: -102, y: -172 }
+                    },
+                    stressJoints: ['lKnee', 'rElbow'],
+                    energyJoints: ['pelvis', 'neck']
+                },
+                {
+                    t: 66,
+                    phaseNum: "PHASE 04",
+                    title: "4. Maximum External Rotation (Layback)",
+                    shortTitle: "MAX EXTERNAL ROTATION (MER)",
+                    time: "-0.032s",
+                    vel: 56,
+                    sep: 38,
+                    shoulderRot: 178,
+                    torque: 118,
+                    groundForce: 2.5,
+                    desc: "As the chest accelerates forward, inertia pins the forearm behind the elbow, forcing the glenohumeral joint into ~178° of external rotation. Peak valgus torque (~118 Nm) loads the medial elbow and UCL.",
+                    mech: "The lead knee begins extending backward (braking action), converting linear momentum into violent angular trunk flexion.",
+                    joints: {
+                        head: { x: 6, y: -152 },
+                        neck: { x: -6, y: -130 },
+                        pelvis: { x: -24, y: -78 },
+                        rHip: { x: -34, y: -78 },
+                        rKnee: { x: -78, y: -36 },
+                        rAnkle: { x: -132, y: -2 },
+                        rToe: { x: -120, y: 0 },
+                        lHip: { x: -14, y: -78 },
+                        lKnee: { x: 14, y: -40 },
+                        lAnkle: { x: 24, y: 0 },
+                        lToe: { x: 44, y: 2 },
+                        rShoulder: { x: -18, y: -128 },
+                        rElbow: { x: -48, y: -146 },
+                        rWrist: { x: -82, y: -132 },
+                        lShoulder: { x: 6, y: -126 },
+                        lElbow: { x: -10, y: -100 },
+                        lWrist: { x: -24, y: -108 },
+                        ball: { x: -86, y: -130 }
+                    },
+                    stressJoints: ['rElbow', 'rShoulder'],
+                    energyJoints: ['rShoulder', 'neck']
+                },
+                {
+                    t: 82,
+                    phaseNum: "PHASE 05",
+                    title: "5. Acceleration & Ball Release",
+                    shortTitle: "ACCELERATION & BALL RELEASE",
+                    time: "0.000s",
+                    vel: 98,
+                    sep: 10,
+                    shoulderRot: 82,
+                    torque: 85,
+                    groundForce: 2.4,
+                    desc: "In just 32 milliseconds, the humerus internally rotates at over 7,500°/sec—the fastest human joint motion recorded. The elbow snaps from 90° flexion to 22°, launching the ball off the distal phalanges.",
+                    mech: "Trunk tilts ~35° forward over a firm, braced lead femur, extending the release point closer to home plate.",
+                    joints: {
+                        head: { x: 54, y: -134 },
+                        neck: { x: 36, y: -116 },
+                        pelvis: { x: -12, y: -82 },
+                        rHip: { x: -20, y: -82 },
+                        rKnee: { x: -58, y: -38 },
+                        rAnkle: { x: -104, y: -4 },
+                        rToe: { x: -94, y: -2 },
+                        lHip: { x: -4, y: -82 },
+                        lKnee: { x: 14, y: -41 },
+                        lAnkle: { x: 24, y: 0 },
+                        lToe: { x: 44, y: 2 },
+                        rShoulder: { x: 42, y: -118 },
+                        rElbow: { x: 68, y: -142 },
+                        rWrist: { x: 88, y: -164 },
+                        lShoulder: { x: 26, y: -112 },
+                        lElbow: { x: 6, y: -92 },
+                        lWrist: { x: -12, y: -98 },
+                        ball: { x: 96, y: -170 }
+                    },
+                    stressJoints: ['rShoulder', 'rWrist'],
+                    energyJoints: ['rWrist', 'ball']
+                },
+                {
+                    t: 100,
+                    phaseNum: "PHASE 06",
+                    title: "6. Deceleration & Follow-Through",
+                    shortTitle: "DECELERATION & FOLLOW-THROUGH",
+                    time: "+0.055s",
+                    vel: 98,
+                    sep: -15,
+                    shoulderRot: 20,
+                    torque: 42,
+                    groundForce: 1.8,
+                    desc: "After release, the posterior rotator cuff (infraspinatus, teres minor) and posterior deltoid absorb over 1,000 Newtons of joint distraction force to safely brake the arm across the lead hip.",
+                    mech: "Rear drive leg swings forward off the rubber to dissipate remaining rotational momentum and square the skeleton into a fielding position.",
+                    joints: {
+                        head: { x: 84, y: -108 },
+                        neck: { x: 64, y: -96 },
+                        pelvis: { x: 4, y: -82 },
+                        rHip: { x: 10, y: -82 },
+                        rKnee: { x: -8, y: -44 },
+                        rAnkle: { x: -34, y: -14 },
+                        rToe: { x: -20, y: -12 },
+                        lHip: { x: -2, y: -82 },
+                        lKnee: { x: 16, y: -41 },
+                        lAnkle: { x: 24, y: 0 },
+                        lToe: { x: 44, y: 2 },
+                        rShoulder: { x: 68, y: -96 },
+                        rElbow: { x: 56, y: -62 },
+                        rWrist: { x: 34, y: -42 },
+                        lShoulder: { x: 54, y: -94 },
+                        lElbow: { x: 32, y: -78 },
+                        lWrist: { x: 16, y: -84 },
+                        ball: { x: 235, y: -176 }
+                    },
+                    stressJoints: ['rShoulder', 'lHip'],
+                    energyJoints: ['rShoulder']
+                }
+            ];
+
+            // Resize canvas dynamically to fit container with high-DPI support
+            function resizeCanvas() {
+                const rect = container.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                render();
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+
+            // Linear interpolation helper
+            function lerp(a, b, t) {
+                return a + (b - a) * t;
+            }
+
+            // Smooth cosine easing between keyframes for natural biological motion
+            function smoothStep(t) {
+                return t * t * (3 - 2 * t);
+            }
+
+            // Get interpolated state for current progress (0 - 100)
+            function getInterpolatedState(p) {
+                let k1 = keyframes[0];
+                let k2 = keyframes[keyframes.length - 1];
+
+                for (let i = 0; i < keyframes.length - 1; i++) {
+                    if (p >= keyframes[i].t && p <= keyframes[i + 1].t) {
+                        k1 = keyframes[i];
+                        k2 = keyframes[i + 1];
+                        break;
+                    }
+                }
+
+                const span = k2.t - k1.t;
+                const rawFactor = span === 0 ? 0 : (p - k1.t) / span;
+                const factor = smoothStep(rawFactor);
+
+                const joints = {};
+                for (const key in k1.joints) {
+                    joints[key] = {
+                        x: lerp(k1.joints[key].x, k2.joints[key].x, factor),
+                        y: lerp(k1.joints[key].y, k2.joints[key].y, factor)
+                    };
+                }
+
+                // Ball flight trajectory after release (t > 82)
+                if (p > 82) {
+                    const releaseFactor = (p - 82) / 18;
+                    joints.ball.x = lerp(96, 260, releaseFactor);
+                    joints.ball.y = lerp(-170, -176, releaseFactor);
+                }
+
+                const activeKey = rawFactor < 0.5 ? k1 : k2;
+
+                return {
+                    joints,
+                    vel: Math.round(lerp(k1.vel, k2.vel, factor)),
+                    sep: Math.round(lerp(k1.sep, k2.sep, factor)),
+                    shoulderRot: Math.round(lerp(k1.shoulderRot, k2.shoulderRot, factor)),
+                    torque: Math.round(lerp(k1.torque, k2.torque, factor)),
+                    groundForce: lerp(k1.groundForce, k2.groundForce, factor).toFixed(1),
+                    phaseNum: activeKey.phaseNum,
+                    title: activeKey.title,
+                    shortTitle: activeKey.shortTitle,
+                    time: activeKey.time,
+                    desc: activeKey.desc,
+                    mech: activeKey.mech,
+                    stressJoints: activeKey.stressJoints,
+                    energyJoints: activeKey.energyJoints
+                };
+            }
+
+            // Draw an anatomical tapered bone segment between two joints
+            function drawBone(p1, p2, thickness, color, isGlowing = false) {
+                const dx = p2.x - p1.x;
+                const dy = p2.y - p1.y;
+                const len = Math.hypot(dx, dy);
+                if (len < 1) return;
+
+                const angle = Math.atan2(dy, dx);
+
+                ctx.save();
+                ctx.translate(p1.x, p1.y);
+                ctx.rotate(angle);
+
+                if (isGlowing) {
+                    ctx.shadowColor = color;
+                    ctx.shadowBlur = 12;
+                }
+
+                // Bone shaft + epiphysis (knobby ends) silhouette
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                // Left joint knob
+                ctx.arc(0, 0, thickness * 0.72, Math.PI * 0.5, Math.PI * 1.5);
+                // Top shaft curve (thinner in middle like real long bones)
+                ctx.quadraticCurveTo(len * 0.5, -thickness * 0.35, len, -thickness * 0.72);
+                // Right joint knob
+                ctx.arc(len, 0, thickness * 0.72, -Math.PI * 0.5, Math.PI * 0.5);
+                // Bottom shaft curve
+                ctx.quadraticCurveTo(len * 0.5, thickness * 0.35, 0, thickness * 0.72);
+                ctx.closePath();
+                ctx.fill();
+
+                // Subtle inner marrow/highlight line
+                ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(thickness * 0.5, 0);
+                ctx.lineTo(len - thickness * 0.5, 0);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            // Draw segmented vertebral spine between pelvis and neck
+            function drawSpine(pelvis, neck) {
+                const vertebraeCount = 7;
+                for (let i = 1; i < vertebraeCount; i++) {
+                    const t = i / vertebraeCount;
+                    // Subtle S-curve spinal lordosis
+                    const curveOffset = Math.sin(t * Math.PI) * -5;
+                    const vx = lerp(pelvis.x, neck.x, t) + curveOffset;
+                    const vy = lerp(pelvis.y, neck.y, t);
+
+                    ctx.save();
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.beginPath();
+                    ctx.roundRect(vx - 6, vy - 3.5, 12, 7, 2);
+                    ctx.fill();
+
+                    // Spinous process (back ridge)
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.fillRect(vx - 9, vy - 1.5, 4, 3);
+                    ctx.restore();
+                }
+            }
+
+            // Draw Ribcage & Pelvis Girdle
+            function drawSkeletalTorso(pelvis, neck, lShoulder, rShoulder) {
+                // Pelvic Ilium Bowl
+                ctx.save();
+                ctx.translate(pelvis.x, pelvis.y);
+                ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
+                ctx.beginPath();
+                ctx.ellipse(0, -2, 16, 10, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.restore();
+
+                // Ribcage Arcs
+                const midSpineX = lerp(pelvis.x, neck.x, 0.58);
+                const midSpineY = lerp(pelvis.y, neck.y, 0.58);
+                const trunkAngle = Math.atan2(neck.y - pelvis.y, neck.x - pelvis.x) + Math.PI / 2;
+
+                ctx.save();
+                ctx.translate(midSpineX, midSpineY);
+                ctx.rotate(trunkAngle);
+                ctx.strokeStyle = 'rgba(203, 213, 225, 0.45)';
+                ctx.lineWidth = 2.5;
+                for (let r = -12; r <= 12; r += 6) {
+                    const width = 18 - Math.abs(r) * 0.35;
+                    ctx.beginPath();
+                    ctx.ellipse(0, r, width, 4, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // Clavicles / Shoulder Girdle
+                drawBone(neck, lShoulder, 4.5, '#cbd5e1');
+                drawBone(neck, rShoulder, 5, '#f8fafc');
+            }
+
+            // Draw Anatomical Cranium
+            function drawSkull(head, neck) {
+                const angle = Math.atan2(head.y - neck.y, head.x - neck.x) + Math.PI / 2;
+                ctx.save();
+                ctx.translate(head.x, head.y);
+                ctx.rotate(angle);
+
+                // Cranial dome
+                ctx.fillStyle = '#f1f5f9';
+                ctx.beginPath();
+                ctx.arc(0, -3, 14, Math.PI * 0.85, Math.PI * 2.25);
+                // Jaw / Mandible facing right (toward home plate)
+                ctx.lineTo(13, 8);
+                ctx.lineTo(4, 13);
+                ctx.lineTo(-6, 9);
+                ctx.closePath();
+                ctx.fill();
+
+                // Eye socket (orbit)
+                ctx.fillStyle = '#0b101d';
+                ctx.beginPath();
+                ctx.ellipse(6, -1, 3.5, 4.5, 0.1, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Zygomatic arch / cheekbone detail
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(-2, 3);
+                ctx.lineTo(9, 4);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            // Draw Force Vector Arrows
+            function drawVectorArrow(x, y, dx, dy, color, label) {
+                if (!showVectors) return;
+                const endX = x + dx;
+                const endY = y + dy;
+                const angle = Math.atan2(dy, dx);
+                const headLen = 9;
+
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.fillStyle = color;
+                ctx.lineWidth = 2.5;
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 8;
+
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+
+                // Arrowhead
+                ctx.beginPath();
+                ctx.moveTo(endX, endY);
+                ctx.lineTo(endX - headLen * Math.cos(angle - Math.PI / 6), endY - headLen * Math.sin(angle - Math.PI / 6));
+                ctx.lineTo(endX - headLen * Math.cos(angle + Math.PI / 6), endY - headLen * Math.sin(angle + Math.PI / 6));
+                ctx.closePath();
+                ctx.fill();
+
+                if (label) {
+                    ctx.shadowBlur = 0;
+                    ctx.font = '600 10px "JetBrains Mono", monospace';
+                    ctx.fillText(label, endX + 6, endY + 3);
+                }
+                ctx.restore();
+            }
+
+            // Draw Joint Angle Arc
+            function drawAngleArc(center, pA, pB, radius, color, label) {
+                if (!showAngles) return;
+                const a1 = Math.atan2(pA.y - center.y, pA.x - center.x);
+                const a2 = Math.atan2(pB.y - center.y, pB.x - center.x);
+
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.arc(center.x, center.y, radius, a1, a2, false);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                if (label) {
+                    const midA = (a1 + a2) / 2;
+                    ctx.fillStyle = color;
+                    ctx.font = '600 10px "JetBrains Mono", monospace';
+                    ctx.fillText(label, center.x + Math.cos(midA) * (radius + 8), center.y + Math.sin(midA) * (radius + 8));
+                }
+                ctx.restore();
+            }
+
+            // Main Canvas Render Loop
+            function render() {
+                const width = canvas.width / (window.devicePixelRatio || 1);
+                const height = canvas.height / (window.devicePixelRatio || 1);
+
+                ctx.clearRect(0, 0, width, height);
+
+                const state = getInterpolatedState(progress);
+                const j = state.joints;
+
+                // Calculate responsive scale & center point
+                const scale = Math.min(width / 460, height / 280);
+                const originX = width * 0.48;
+                const groundY = height * 0.80;
+
+                // Draw Pitcher's Mound Slope & Rubber
+                ctx.save();
+                ctx.strokeStyle = 'rgba(0, 240, 255, 0.25)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, groundY - 8 * scale);
+                ctx.lineTo(originX - 135 * scale, groundY - 8 * scale);
+                ctx.lineTo(originX + 180 * scale, groundY + 14 * scale);
+                ctx.lineTo(width, groundY + 14 * scale);
+                ctx.stroke();
+
+                // Mound Fill Gradient
+                const moundGrad = ctx.createLinearGradient(0, groundY - 10, 0, height);
+                moundGrad.addColorStop(0, 'rgba(0, 240, 255, 0.06)');
+                moundGrad.addColorStop(1, 'rgba(6, 9, 17, 0.9)');
+                ctx.fillStyle = moundGrad;
+                ctx.lineTo(width, height);
+                ctx.lineTo(0, height);
+                ctx.closePath();
+                ctx.fill();
+
+                // Pitching Rubber Marker
+                ctx.fillStyle = '#00f0ff';
+                ctx.fillRect(originX - 178 * scale, groundY - 11 * scale, 22 * scale, 4 * scale);
+                ctx.font = '10px "JetBrains Mono", monospace';
+                ctx.fillStyle = 'rgba(148, 163, 184, 0.6)';
+                ctx.fillText('RUBBER (60\'6" TO PLATE)', originX - 190 * scale, groundY + 18);
+                ctx.restore();
+
+                // Transform into normalized skeleton coordinate space
+                ctx.save();
+                ctx.translate(originX, groundY);
+                ctx.scale(scale, scale);
+
+                // Background / Left-Side Skeleton (Glove Arm & Lead Leg)
+                drawBone(j.lHip, j.lKnee, 6.5, '#94a3b8');
+                drawBone(j.lKnee, j.lAnkle, 5.2, '#94a3b8');
+                drawBone(j.lAnkle, j.lToe, 3.8, '#94a3b8');
+                drawBone(j.lShoulder, j.lElbow, 5, '#94a3b8');
+                drawBone(j.lElbow, j.lWrist, 4, '#94a3b8');
+
+                // Axial Skeleton
+                drawSkeletalTorso(j.pelvis, j.neck, j.lShoulder, j.rShoulder);
+                drawSpine(j.pelvis, j.neck);
+                drawSkull(j.head, j.neck);
+
+                // Foreground / Right-Side Skeleton (Drive Leg & Throwing Arm)
+                drawBone(j.rHip, j.rKnee, 7, '#e2e8f0');
+                drawBone(j.rKnee, j.rAnkle, 5.5, '#e2e8f0');
+                drawBone(j.rAnkle, j.rToe, 4, '#e2e8f0');
+                drawBone(j.rShoulder, j.rElbow, 5.8, '#ffffff', true);
+                drawBone(j.rElbow, j.rWrist, 4.6, '#ffffff', true);
+
+                // 4. Joint Articulation Nodes & Stress Highlights
+                const allJoints = ['rHip', 'rKnee', 'rAnkle', 'lHip', 'lKnee', 'lAnkle', 'rShoulder', 'rElbow', 'rWrist', 'lShoulder', 'lElbow', 'pelvis'];
+                allJoints.forEach(name => {
+                    const pt = j[name];
+                    const isStress = state.stressJoints.includes(name);
+                    const isEnergy = state.energyJoints.includes(name);
+
+                    ctx.save();
+                    if (isStress) {
+                        // Pulsing crimson torque ring
+                        ctx.fillStyle = 'rgba(255, 42, 95, 0.25)';
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#ff2a5f';
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else if (isEnergy) {
+                        // Cyan kinetic energy peak
+                        ctx.fillStyle = 'rgba(0, 240, 255, 0.25)';
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 10, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#00f0ff';
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = '#0f172a';
+                        ctx.strokeStyle = '#cbd5e1';
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                });
+
+                // 5. Baseball & Motion Trail
+                if (progress > 65) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(0, 240, 255, 0.35)';
+                    ctx.lineWidth = 3;
+                    ctx.setLineDash([4, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(j.rWrist.x, j.rWrist.y);
+                    ctx.lineTo(j.ball.x, j.ball.y);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Draw Baseball
+                ctx.save();
+                ctx.shadowColor = '#ffb703';
+                ctx.shadowBlur = 12;
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(j.ball.x, j.ball.y, 5.2, 0, Math.PI * 2);
+                ctx.fill();
+                // Red seam accent
+                ctx.strokeStyle = '#ff2a5f';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.arc(j.ball.x - 1, j.ball.y, 3.5, -0.8, 0.8);
+                ctx.stroke();
+                ctx.restore();
+
+                // 6. Dynamic Biomechanical Force Vectors & Joint Angles
+                if (progress < 35) {
+                    // Drive leg ground push vector
+                    drawVectorArrow(j.rAnkle.x, j.rAnkle.y, 36, -24, '#00f0ff', 'DRIVE FORCE');
+                    drawAngleArc(j.rHip, j.rKnee, j.lKnee, 22, '#ffb703', 'HIP FLEX');
+                } else if (progress >= 35 && progress < 60) {
+                    // Front foot braking force & hip-shoulder separation
+                    drawVectorArrow(j.lAnkle.x, j.lAnkle.y, -28, -44, '#10b981', '2.3x BW BRAKE');
+                    drawVectorArrow(j.pelvis.x, j.pelvis.y, 38, -8, '#00f0ff', 'PELVIC ROT');
+                    drawAngleArc(j.lKnee, j.lHip, j.lAnkle, 20, '#10b981', '142°');
+                } else if (progress >= 60 && progress < 80) {
+                    // Peak External Rotation (Layback) & Valgus Torque
+                    drawVectorArrow(j.rElbow.x, j.rElbow.y, -26, -22, '#ff2a5f', '118 Nm VALGUS');
+                    drawVectorArrow(j.rShoulder.x, j.rShoulder.y, 40, -14, '#ffb703', '178° LAYBACK');
+                    drawAngleArc(j.rElbow, j.rShoulder, j.rWrist, 18, '#ff2a5f', '90°');
+                } else {
+                    // Ball Release & Arm Deceleration
+                    drawVectorArrow(j.ball.x, j.ball.y, 46, -4, '#00f0ff', state.vel + ' MPH');
+                    drawVectorArrow(j.rShoulder.x, j.rShoulder.y, -32, -16, '#ff2a5f', '1,050N DECEL');
+                    drawAngleArc(j.rElbow, j.rShoulder, j.rWrist, 20, '#00f0ff', '158° EXT');
+                }
+
+                ctx.restore();
+
+                // Update Side Panel UI Readouts
+                updateUIReadouts(state);
+            }
+
+            // Update HTML Telemetry Elements
+            function updateUIReadouts(state) {
+                document.getElementById('phaseBadge').textContent = state.phaseNum;
+                document.getElementById('canvasPhaseTitle').textContent = state.shortTitle;
+                document.getElementById('timeReadout').textContent = state.time;
+                document.getElementById('velocityReadout').textContent = state.vel + ' MPH';
+                document.getElementById('telemetryPercent').textContent = 'PROGRESS: ' + Math.round(progress) + '%';
+
+                document.getElementById('detailTitle').textContent = state.title;
+                document.getElementById('detailDescription').textContent = state.desc;
+                document.getElementById('detailMechanism').textContent = state.mech;
+
+                document.getElementById('metricSeparation').textContent = state.sep + '°';
+                document.getElementById('barSeparation').style.width = Math.min(100, (state.sep / 60) * 100) + '%';
+
+                document.getElementById('metricShoulder').textContent = state.shoulderRot + '°';
+                document.getElementById('barShoulder').style.width = Math.min(100, (state.shoulderRot / 185) * 100) + '%';
+
+                document.getElementById('metricTorque').textContent = state.torque + ' Nm';
+                document.getElementById('barTorque').style.width = Math.min(100, (state.torque / 125) * 100) + '%';
+
+                document.getElementById('metricGroundForce').textContent = state.groundForce + 'x BW';
+                document.getElementById('barGroundForce').style.width = Math.min(100, (parseFloat(state.groundForce) / 2.6) * 100) + '%';
+
+                // Highlight active phase preset button
+                phaseBtns.forEach(btn => {
+                    const target = parseFloat(btn.dataset.phase);
+                    if (Math.abs(progress - target) < 11) {
+                        btn.classList.add('bg-lab-cyan/15', 'border-lab-cyan', 'text-white');
+                        btn.classList.remove('bg-lab-900', 'border-slate-800', 'text-slate-400');
+                    } else {
+                        btn.classList.remove('bg-lab-cyan/15', 'border-lab-cyan', 'text-white');
+                        btn.classList.add('bg-lab-900', 'border-slate-800', 'text-slate-400');
+                    }
+                });
+            }
+
+            // Animation Loop
+            function animate() {
+                if (viewMode === 'skeletal' && isPlaying && !isDraggingCanvas) {
+                    progress += playbackSpeed;
+                    if (progress > 100) {
+                        progress = 0;
+                    }
+                    timelineSlider.value = progress;
+                    render();
+                }
+                requestAnimationFrame(animate);
+            }
+
+            // Controls Event Listeners
+            playPauseBtn.addEventListener('click', () => {
+                isPlaying = !isPlaying;
+                playPauseIcon.className = isPlaying ? 'fa-solid fa-pause text-base' : 'fa-solid fa-play text-base';
+            });
+
+            timelineSlider.addEventListener('input', (e) => {
+                isPlaying = false;
+                playPauseIcon.className = 'fa-solid fa-play text-base';
+                progress = parseFloat(e.target.value);
+                render();
+            });
+
+            speedBtn.addEventListener('click', () => {
+                speedMode = (speedMode + 1) % 3;
+                if (speedMode === 0) {
+                    playbackSpeed = 0.28;
+                    speedBtn.textContent = '0.5x SLO-MO';
+                } else if (speedMode === 1) {
+                    playbackSpeed = 0.12;
+                    speedBtn.textContent = '0.2x FRAME';
+                } else {
+                    playbackSpeed = 0.65;
+                    speedBtn.textContent = '1.0x REALTIME';
+                }
+            });
+
+            const pitchVideos = {
+                degrom: {
+                    title: 'Jacob deGrom — Uploaded Side-View Video',
+                    src: 'degrom-side-view.m4v'
+                },
+                cole: {
+                    title: 'Gerrit Cole — Uploaded Side-View Video',
+                    src: 'cole-pitching.mp4'
+                }
+            };
+
+            function setViewMode(mode) {
+                viewMode = mode;
+                const isSkeletal = mode === 'skeletal';
+                const selectedVideo = pitchVideos[mode];
+
+                if (!isSkeletal) {
+                    isPlaying = false;
+                    playPauseIcon.className = 'fa-solid fa-play text-base';
+                    pitchVideoPlayer.pause();
+                    pitchVideoPlayer.src = selectedVideo.src;
+                    pitchVideoPlayer.setAttribute('aria-label', selectedVideo.title);
+                    pitchVideoPlayer.classList.remove('hidden');
+                    pitchVideoTitle.textContent = selectedVideo.title;
+                    pitchVideoError.classList.add('hidden');
+                    pitchVideoPlayer.load();
+                } else {
+                    pitchVideoPlayer.pause();
+                    pitchVideoPlayer.removeAttribute('src');
+                    pitchVideoPlayer.load();
+                    pitchVideoPlayer.classList.add('hidden');
+                }
+
+                canvas.style.display = isSkeletal ? 'block' : 'none';
+                pitchVideoStage.classList.toggle('hidden', isSkeletal);
+                pitchVideoStage.setAttribute('aria-hidden', String(isSkeletal));
+                canvasTelemetryBar.hidden = !isSkeletal;
+                timelineControls.hidden = !isSkeletal;
+                telemetryPanel.hidden = !isSkeletal;
+                skeletalLegend.hidden = !isSkeletal;
+                skeletalHint.hidden = !isSkeletal;
+                analysisToggles.hidden = !isSkeletal;
+                simulatorDisplay.classList.toggle('lg:col-span-8', isSkeletal);
+                simulatorDisplay.classList.toggle('lg:col-span-12', !isSkeletal);
+                labWorkspace.classList.toggle('lg:grid-cols-12', isSkeletal);
+                labWorkspace.classList.toggle('lg:grid-cols-1', !isSkeletal);
+                container.classList.toggle('cursor-ew-resize', isSkeletal);
+
+                const activeClass = 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-cyan/20 text-lab-cyan border border-lab-cyan/40 transition-all';
+                const inactiveClass = 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-800 text-slate-300 border border-slate-700 hover:border-slate-500 transition-all';
+                skeletalViewBtn.className = isSkeletal ? activeClass : inactiveClass;
+                degromVideoBtn.className = mode === 'degrom' ? activeClass : inactiveClass;
+                coleVideoBtn.className = mode === 'cole' ? activeClass : inactiveClass;
+
+                if (isSkeletal) render();
+            }
+
+            skeletalViewBtn.addEventListener('click', () => setViewMode('skeletal'));
+            degromVideoBtn.addEventListener('click', () => setViewMode('degrom'));
+            coleVideoBtn.addEventListener('click', () => setViewMode('cole'));
+            pitchVideoPlayer.addEventListener('error', () => {
+                pitchVideoError.classList.remove('hidden');
+            });
+            pitchVideoPlayer.addEventListener('loadedmetadata', () => {
+                pitchVideoError.classList.add('hidden');
+            });
+
+            toggleVectorsBtn.addEventListener('click', () => {
+                showVectors = !showVectors;
+                toggleVectorsBtn.innerHTML = `<i class="fa-solid fa-arrows-up-down-left-right mr-1.5"></i>Force Vectors: ${showVectors ? 'ON' : 'OFF'}`;
+                toggleVectorsBtn.className = showVectors 
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-cyan/20 text-lab-cyan border border-lab-cyan/40 transition-all'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-800 text-slate-400 border border-slate-700 transition-all';
+                render();
+            });
+
+            toggleAnglesBtn.addEventListener('click', () => {
+                showAngles = !showAngles;
+                toggleAnglesBtn.innerHTML = `<i class="fa-solid fa-compass-drafting mr-1.5"></i>Joint Angles: ${showAngles ? 'ON' : 'OFF'}`;
+                toggleAnglesBtn.className = showAngles 
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-cyan/20 text-lab-cyan border border-lab-cyan/40 transition-all'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-800 text-slate-400 border border-slate-700 transition-all';
+                render();
+            });
+
+            phaseBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    isPlaying = false;
+                    playPauseIcon.className = 'fa-solid fa-play text-base';
+                    progress = parseFloat(btn.dataset.phase);
+                    timelineSlider.value = progress;
+                    render();
+                });
+            });
+
+            // Mouse & Touch Canvas Scrubbing Support
+            function handlePointerStart(clientX) {
+                if (viewMode !== 'skeletal') return;
+                isDraggingCanvas = true;
+                isPlaying = false;
+                playPauseIcon.className = 'fa-solid fa-play text-base';
+                lastPointerX = clientX;
+            }
+
+            function handlePointerMove(clientX) {
+                if (viewMode !== 'skeletal' || !isDraggingCanvas) return;
+                const deltaX = clientX - lastPointerX;
+                lastPointerX = clientX;
+                progress = Math.max(0, Math.min(100, progress + deltaX * 0.25));
+                timelineSlider.value = progress;
+                render();
+            }
+
+            function handlePointerEnd() {
+                isDraggingCanvas = false;
+            }
+
+            container.addEventListener('mousedown', (e) => handlePointerStart(e.clientX));
+            window.addEventListener('mousemove', (e) => handlePointerMove(e.clientX));
+            window.addEventListener('mouseup', handlePointerEnd);
+
+            container.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) handlePointerStart(e.touches[0].clientX);
+            }, { passive: true });
+            container.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) handlePointerMove(e.touches[0].clientX);
+            }, { passive: true });
+            container.addEventListener('touchend', handlePointerEnd);
+
+            // Pitch Force & Velocity Estimator Logic
+            const mphSlider = document.getElementById('mphSlider');
+            const mphDisplay = document.getElementById('mphDisplay');
+            const calcJoules = document.getElementById('calcJoules');
+            const calcFlightTime = document.getElementById('calcFlightTime');
+            const calcValgus = document.getElementById('calcValgus');
+            const calcDistraction = document.getElementById('calcDistraction');
+
+            function updatePhysicsCalculator(mph) {
+                mphDisplay.textContent = mph;
+                const mps = mph * 0.44704; // meters per second
+                const ballMassKg = 0.145; // standard 5.125 oz baseball
+                const joules = 0.5 * ballMassKg * mps * mps;
+
+                // Release point ~54.5 feet from home plate (60.5ft - ~6ft extension)
+                const flightDistMeters = 16.61;
+                const flightTime = flightDistMeters / mps;
+
+                // Empirical biomechanical scaling for elbow valgus torque (Nm) & shoulder distraction (N)
+                const valgusTorque = Math.round(0.0119 * mph * mph);
+                const distractionForce = Math.round(0.115 * mph * mph);
+
+                calcJoules.textContent = joules.toFixed(1) + ' J';
+                calcFlightTime.textContent = flightTime.toFixed(3) + ' s';
+                calcValgus.textContent = valgusTorque + ' Nm';
+                calcDistraction.textContent = distractionForce.toLocaleString() + ' N';
+            }
+
+            mphSlider.addEventListener('input', (e) => {
+                updatePhysicsCalculator(parseInt(e.target.value, 10));
+            });
+
+            // Initialize on window load
+            window.onload = function() {
+                playPauseIcon.className = 'fa-solid fa-pause text-base';
+                updatePhysicsCalculator(95);
+                resizeCanvas();
+                animate();
+            };
+        })();
+    </script>
+</body>
+</html>
