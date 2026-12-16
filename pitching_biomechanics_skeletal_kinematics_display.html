@@ -93,7 +93,7 @@
         #timelineControls {
             flex: 0 0 auto;
         }
-        @media (max-width: 1023px) {
+        @media (max-width: 1099px) {
             #labWorkspace {
                 display: block;
             }
@@ -104,7 +104,7 @@
                 height: 100%;
             }
         }
-        @media (max-height: 740px) {
+        @media (max-height: 840px) {
             #telemetryPanel {
                 padding: 0.75rem;
                 gap: 0.5rem;
@@ -205,7 +205,7 @@
                     </h1>
                 </div>
                 <p class="text-sm sm:text-base font-mono text-slate-400 sm:text-right">
-                    GROUND <span class="text-lab-cyan">→</span> HIPS <span class="text-lab-cyan">→</span> TRUNK <span class="text-lab-cyan">→</span> ARM <span class="text-lab-cyan">→</span> BALL
+                    HIPS <span class="text-lab-cyan">→</span> BODY <span class="text-lab-cyan">→</span> ARM <span class="text-lab-cyan">→</span> BALL
                 </p>
             </div>
         </div>
@@ -221,7 +221,7 @@
                         SKELETAL MOTION
                     </h2>
                     <p class="text-slate-400 text-xs sm:text-sm mt-1">
-                        Pick a phase or drag the timeline. Toggle angles and forces.
+                        Pick a step or drag the bar to see how the pitcher moves.
                     </p>
                 </div>
 
@@ -240,28 +240,29 @@
                     </div>
                     <div id="analysisToggles" class="flex flex-wrap items-center gap-2 bg-lab-900 p-1.5 rounded-xl border border-slate-800">
                     <button id="toggleVectorsBtn" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-cyan/20 text-lab-cyan border border-lab-cyan/40 transition-all">
-                        <i class="fa-solid fa-arrows-up-down-left-right mr-1.5"></i>Force Vectors: ON
+                        <i class="fa-solid fa-arrows-up-down-left-right mr-1.5"></i>Arrows: ON
                     </button>
                     <button id="toggleAnglesBtn" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-800 text-slate-300 border border-slate-700 hover:border-slate-500 transition-all">
-                        <i class="fa-solid fa-compass-drafting mr-1.5"></i>Joint Angles: ON
+                        <i class="fa-solid fa-compass-drafting mr-1.5"></i>Angles: ON
                     </button>
                 </div>
+            </div>
             </div>
 
             <!-- Main Lab Workspace Grid -->
             <div id="labWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 
                 <!-- Left 8 Columns: Interactive Skeletal Canvas & Scrubber -->
-                <div id="simulatorDisplay" class="lg:col-span-8 flex flex-col bg-lab-900 rounded-2xl border border-slate-800 overflow-hidden glow-cyan">
+                <div id="simulatorDisplay" class="lg:col-span-9 flex flex-col bg-lab-900 rounded-2xl border border-slate-800 overflow-hidden glow-cyan">
                     <!-- Top Canvas Telemetry Overlay Bar -->
                     <div id="canvasTelemetryBar" class="flex flex-wrap items-center justify-between px-4 py-3 bg-lab-950/70 border-b border-slate-800 text-xs font-mono">
                         <div class="flex items-center gap-3">
-                            <span class="px-2 py-0.5 rounded bg-lab-cyan/10 text-lab-cyan border border-lab-cyan/30" id="phaseBadge">PHASE 01</span>
-                            <span class="text-white font-semibold" id="canvasPhaseTitle">WIND-UP & BALANCE POINT</span>
+                            <span class="px-2 py-0.5 rounded bg-lab-cyan/10 text-lab-cyan border border-lab-cyan/30" id="phaseBadge">STEP 01</span>
+                            <span class="text-white font-semibold" id="canvasPhaseTitle">GET READY</span>
                         </div>
                         <div class="flex items-center gap-4 text-slate-400 mt-1 sm:mt-0">
                             <span>TIME: <strong class="text-white" id="timeReadout">-0.85s</strong></span>
-                            <span>BALL VEL: <strong class="text-lab-cyan" id="velocityReadout">0 MPH</strong></span>
+                            <span>PITCH: <strong class="text-lab-cyan" id="velocityReadout">0 MPH</strong></span>
                         </div>
                     </div>
 
@@ -286,17 +287,17 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-lab-cyan inline-block"></span>
-                                <span class="text-slate-300">Power</span>
+                                <span class="text-slate-300">Push</span>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-lab-crimson inline-block"></span>
-                                <span class="text-slate-300">Joint load</span>
+                                <span class="text-slate-300">Stress</span>
                             </div>
                         </div>
 
                         <!-- Interactive Hint -->
                         <div id="skeletalHint" class="absolute top-3 right-3 text-[11px] font-mono text-slate-500 bg-lab-950/70 px-2.5 py-1 rounded border border-slate-800/80 pointer-events-none">
-                            <i class="fa-solid fa-hand-pointer mr-1"></i>                             Drag to scrub
+                            <i class="fa-solid fa-hand-pointer mr-1"></i> Drag to move
                         </div>
                     </div>
 
@@ -309,17 +310,17 @@
                             
                             <div class="flex-1">
                                 <div class="flex justify-between text-[11px] font-mono text-slate-400 mb-1.5">
-                                    <span>WIND-UP</span>
-                                    <span>STRIDE</span>
-                                    <span>MER (LAYBACK)</span>
-                                    <span>RELEASE</span>
-                                    <span>FOLLOW-THROUGH</span>
+                                    <span>GET READY</span>
+                                    <span>STEP</span>
+                                    <span>FOOT DOWN</span>
+                                    <span>THROW</span>
+                                    <span>SLOW DOWN</span>
                                 </div>
                                 <input type="range" id="timelineSlider" min="0" max="100" step="0.2" value="0" class="w-full">
                             </div>
 
                             <button id="speedBtn" class="px-3 py-2 rounded-lg bg-lab-800 hover:bg-lab-700 text-xs font-mono text-slate-200 border border-slate-700 shrink-0">
-                                0.5x SLO-MO
+                                0.5x SLOW
                             </button>
                         </div>
 
@@ -327,50 +328,50 @@
                         <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 pt-1">
                             <button data-phase="0" class="phase-btn active px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-cyan/15 border border-lab-cyan text-white transition-all">
                                 <div class="text-[10px] text-lab-cyan">01 // 0%</div>
-                                <div class="font-semibold truncate">Balance Pt</div>
+                                <div class="font-semibold truncate">Get ready</div>
                             </button>
                             <button data-phase="22" class="phase-btn px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-900 border border-slate-800 text-slate-400 hover:border-slate-600 transition-all">
                                 <div class="text-[10px] text-slate-500">02 // 22%</div>
-                                <div class="font-semibold truncate">Stride Drive</div>
+                                <div class="font-semibold truncate">Step</div>
                             </button>
                             <button data-phase="45" class="phase-btn px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-900 border border-slate-800 text-slate-400 hover:border-slate-600 transition-all">
                                 <div class="text-[10px] text-slate-500">03 // 45%</div>
-                                <div class="font-semibold truncate">Foot Plant</div>
+                                <div class="font-semibold truncate">Foot down</div>
                             </button>
                             <button data-phase="66" class="phase-btn px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-900 border border-slate-800 text-slate-400 hover:border-slate-600 transition-all">
                                 <div class="text-[10px] text-slate-500">04 // 66%</div>
-                                <div class="font-semibold truncate">Max Layback</div>
+                                <div class="font-semibold truncate">Arm back</div>
                             </button>
                             <button data-phase="82" class="phase-btn px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-900 border border-slate-800 text-slate-400 hover:border-slate-600 transition-all">
                                 <div class="text-[10px] text-slate-500">05 // 82%</div>
-                                <div class="font-semibold truncate">Ball Release</div>
+                                <div class="font-semibold truncate">Throw</div>
                             </button>
                             <button data-phase="100" class="phase-btn px-2.5 py-2 rounded-lg text-xs font-mono text-left bg-lab-900 border border-slate-800 text-slate-400 hover:border-slate-600 transition-all">
                                 <div class="text-[10px] text-slate-500">06 // 100%</div>
-                                <div class="font-semibold truncate">Deceleration</div>
+                                <div class="font-semibold truncate">Slow down</div>
                             </button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right 4 Columns: Live Biomechanical Telemetry & Anatomical Breakdown -->
-                <div id="telemetryPanel" class="lg:col-span-4 flex flex-col justify-between bg-lab-900 rounded-2xl border border-slate-800 p-5 sm:p-6 space-y-6">
+                <div id="telemetryPanel" class="lg:col-span-3 flex flex-col justify-between bg-lab-900 rounded-2xl border border-slate-800 p-5 sm:p-6 space-y-6">
                     <div>
                         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-                            <span class="text-xs font-mono uppercase tracking-wider text-lab-cyan">Anatomical Readout</span>
-                            <span class="text-xs font-mono text-slate-400" id="telemetryPercent">PROGRESS: 0%</span>
+                            <span class="text-xs font-mono uppercase tracking-wider text-lab-cyan">What is happening?</span>
+                            <span class="text-xs font-mono text-slate-400" id="telemetryPercent">PITCH: 0%</span>
                         </div>
                         
-                        <h3 class="text-xl font-bold text-white mb-2" id="detailTitle">1. Wind-Up & Balance Point</h3>
+                        <h3 class="text-xl font-bold text-white mb-2" id="detailTitle">1. Get ready</h3>
                         <p class="text-sm text-slate-300 leading-relaxed mb-5" id="detailDescription">
-                            The pitcher elevates the lead femur to ~90° hip flexion, stacking the center of mass directly over the drive-leg ankle and femoral head. Potential gravitational energy is stored before linear momentum begins.
+                            Lift the front knee and get ready to move.
                         </p>
 
                         <!-- Dynamic Live Metric Bars -->
                         <div class="space-y-4 bg-lab-950/80 p-4 rounded-xl border border-slate-800/80">
                             <div>
                                 <div class="flex justify-between text-xs font-mono mb-1">
-                                    <span class="text-slate-400">HIP-SHOULDER SEPARATION</span>
+                                    <span class="text-slate-400">HIPS & SHOULDERS</span>
                                     <span class="text-lab-cyan font-bold" id="metricSeparation">12°</span>
                                 </div>
                                 <div class="w-full h-2 bg-lab-800 rounded-full overflow-hidden">
@@ -380,7 +381,7 @@
 
                             <div>
                                 <div class="flex justify-between text-xs font-mono mb-1">
-                                    <span class="text-slate-400">SHOULDER EXTERNAL ROTATION</span>
+                                    <span class="text-slate-400">ARM TURN</span>
                                     <span class="text-lab-amber font-bold" id="metricShoulder">45°</span>
                                 </div>
                                 <div class="w-full h-2 bg-lab-800 rounded-full overflow-hidden">
@@ -390,7 +391,7 @@
 
                             <div>
                                 <div class="flex justify-between text-xs font-mono mb-1">
-                                    <span class="text-slate-400">ELBOW VALGUS LOAD (UCL)</span>
+                                    <span class="text-slate-400">ELBOW STRESS</span>
                                     <span class="text-lab-crimson font-bold" id="metricTorque">15 Nm</span>
                                 </div>
                                 <div class="w-full h-2 bg-lab-800 rounded-full overflow-hidden">
@@ -400,8 +401,8 @@
 
                             <div>
                                 <div class="flex justify-between text-xs font-mono mb-1">
-                                    <span class="text-slate-400">LEAD KNEE EXTENSION FORCE</span>
-                                    <span class="text-lab-emerald font-bold" id="metricGroundForce">1.0x BW</span>
+                                    <span class="text-slate-400">PUSH FROM GROUND</span>
+                                    <span class="text-lab-emerald font-bold" id="metricGroundForce">1.0x body wt</span>
                                 </div>
                                 <div class="w-full h-2 bg-lab-800 rounded-full overflow-hidden">
                                     <div id="barGroundForce" class="h-full bg-lab-emerald transition-all duration-150" style="width: 35%"></div>
@@ -413,10 +414,10 @@
                     <!-- Key Skeletal Focus Callout -->
                     <div class="p-4 rounded-xl bg-lab-cyan/5 border border-lab-cyan/25">
                         <div class="text-xs font-mono text-lab-cyan font-semibold mb-1 flex items-center gap-2">
-                            <i class="fa-solid fa-microscope"></i> KEY SKELETAL MECHANISM
+                            <i class="fa-solid fa-microscope"></i> WHAT TO NOTICE
                         </div>
                         <p class="text-xs text-slate-300 leading-relaxed" id="detailMechanism">
-                            Lumbar spine remains neutral while the pelvis stabilizes over the calcaneus (heel). Premature drift collapses the kinetic chain before force is generated.
+                            Push off the ground to move toward home plate.
                         </p>
                     </div>
                 </div>
@@ -646,17 +647,17 @@
             const keyframes = [
                 {
                     t: 0,
-                    phaseNum: "PHASE 01",
-                    title: "1. Wind-Up & Balance Point",
-                    shortTitle: "WIND-UP & BALANCE POINT",
+                    phaseNum: "STEP 01",
+                    title: "1. Get ready",
+                    shortTitle: "GET READY",
                     time: "-0.85s",
                     vel: 0,
                     sep: 12,
                     shoulderRot: 45,
                     torque: 15,
                     groundForce: 1.0,
-                    desc: "Lift the lead knee. Balance over the drive leg before moving forward.",
-                    mech: "The drive leg loads against the mound; the trunk stays stacked over the hips.",
+                    desc: "Lift the front knee and get ready to move.",
+                    mech: "Push against the mound with your back leg.",
                     joints: {
                         head: { x: -165, y: -182 },
                         neck: { x: -168, y: -158 },
@@ -686,17 +687,17 @@
                 },
                 {
                     t: 22,
-                    phaseNum: "PHASE 02",
-                    title: "2. Stride & Hip-Lead Descent",
-                    shortTitle: "STRIDE & HIP-LEAD DESCENT",
+                    phaseNum: "STEP 02",
+                    title: "2. Step forward",
+                    shortTitle: "STEP FORWARD",
                     time: "-0.42s",
                     vel: 8,
                     sep: 28,
                     shoulderRot: 65,
                     torque: 24,
                     groundForce: 1.4,
-                    desc: "The hips move toward home while the shoulders stay turned back.",
-                    mech: "The rear leg pushes off; the throwing arm begins to separate.",
+                    desc: "Step forward while your hips start to turn.",
+                    mech: "Push off with your back leg to move toward home plate.",
                     joints: {
                         head: { x: -122, y: -166 },
                         neck: { x: -126, y: -142 },
@@ -722,17 +723,17 @@
                 },
                 {
                     t: 45,
-                    phaseNum: "PHASE 03",
-                    title: "3. Front Foot Strike (Plant)",
-                    shortTitle: "FRONT FOOT STRIKE (PLANT)",
+                    phaseNum: "STEP 03",
+                    title: "3. Put your front foot down",
+                    shortTitle: "FRONT FOOT DOWN",
                     time: "-0.145s",
                     vel: 22,
                     sep: 54,
                     shoulderRot: 115,
                     torque: 58,
                     groundForce: 2.3,
-                    desc: "The front foot plants. Hips open while the chest stays turned back.",
-                    mech: "Hip-shoulder separation stores elastic energy across the trunk.",
+                    desc: "Put your front foot down. Turn your hips while your chest stays back.",
+                    mech: "The front leg helps stop your body and start the turn.",
                     joints: {
                         head: { x: -44, y: -158 },
                         neck: { x: -48, y: -135 },
@@ -758,17 +759,17 @@
                 },
                 {
                     t: 66,
-                    phaseNum: "PHASE 04",
-                    title: "4. Maximum External Rotation (Layback)",
-                    shortTitle: "MAX EXTERNAL ROTATION (MER)",
+                    phaseNum: "STEP 04",
+                    title: "4. Arm back",
+                    shortTitle: "ARM BACK",
                     time: "-0.032s",
                     vel: 56,
                     sep: 38,
                     shoulderRot: 178,
                     torque: 118,
                     groundForce: 2.5,
-                    desc: "The trunk accelerates; the arm lags into maximum shoulder rotation.",
-                    mech: "A firm front leg turns forward movement into trunk rotation.",
+                    desc: "Your body turns forward while your throwing arm moves back.",
+                    mech: "Your body turns first. Your arm follows.",
                     joints: {
                         head: { x: 6, y: -152 },
                         neck: { x: -6, y: -130 },
@@ -794,17 +795,17 @@
                 },
                 {
                     t: 82,
-                    phaseNum: "PHASE 05",
-                    title: "5. Acceleration & Ball Release",
-                    shortTitle: "ACCELERATION & BALL RELEASE",
+                    phaseNum: "STEP 05",
+                    title: "5. Throw the ball",
+                    shortTitle: "THROW",
                     time: "0.000s",
                     vel: 98,
                     sep: 10,
                     shoulderRot: 82,
                     torque: 85,
                     groundForce: 2.4,
-                    desc: "The arm whips forward and the ball leaves the fingertips.",
-                    mech: "Shoulder rotation peaks near 7,500 degrees per second.",
+                    desc: "Your arm swings forward and the ball leaves your hand.",
+                    mech: "Your body helps your arm move faster.",
                     joints: {
                         head: { x: 54, y: -134 },
                         neck: { x: 36, y: -116 },
@@ -830,17 +831,17 @@
                 },
                 {
                     t: 100,
-                    phaseNum: "PHASE 06",
-                    title: "6. Deceleration & Follow-Through",
-                    shortTitle: "DECELERATION & FOLLOW-THROUGH",
+                    phaseNum: "STEP 06",
+                    title: "6. Slow down",
+                    shortTitle: "SLOW DOWN",
                     time: "+0.055s",
                     vel: 98,
                     sep: -15,
                     shoulderRot: 20,
                     torque: 42,
                     groundForce: 1.8,
-                    desc: "After release, the back of the shoulder slows the arm.",
-                    mech: "The rear leg swings through as the body regains balance.",
+                    desc: "After the throw, swing your arm across your body to slow it down.",
+                    mech: "Your back leg steps through to help you keep your balance.",
                     joints: {
                         head: { x: 84, y: -108 },
                         neck: { x: 64, y: -96 },
@@ -876,7 +877,8 @@
                 render();
             }
 
-            window.addEventListener('resize', resizeCanvas);
+            const canvasResizeObserver = new ResizeObserver(resizeCanvas);
+            canvasResizeObserver.observe(container);
 
             // Linear interpolation helper
             function lerp(a, b, t) {
@@ -1149,8 +1151,8 @@
                 const j = state.joints;
 
                 // Calculate responsive scale & center point
-                const scale = Math.min(width / 460, height / 280);
-                const originX = width * 0.48;
+                const scale = Math.min(width / 580, height / 280) * 1.12;
+                const originX = width * 0.39;
                 const groundY = height * 0.80;
 
                 // Draw Pitcher's Mound Slope & Rubber
@@ -1179,7 +1181,7 @@
                 ctx.fillRect(originX - 178 * scale, groundY - 11 * scale, 22 * scale, 4 * scale);
                 ctx.font = '10px "JetBrains Mono", monospace';
                 ctx.fillStyle = 'rgba(148, 163, 184, 0.6)';
-                ctx.fillText('RUBBER (60\'6" TO PLATE)', originX - 190 * scale, groundY + 18);
+                ctx.fillText('PITCHER\'S RUBBER', originX - 190 * scale, groundY + 18);
                 ctx.restore();
 
                 // Transform into normalized skeleton coordinate space
@@ -1280,23 +1282,23 @@
                 // 6. Dynamic Biomechanical Force Vectors & Joint Angles
                 if (progress < 35) {
                     // Drive leg ground push vector
-                    drawVectorArrow(j.rAnkle.x, j.rAnkle.y, 36, -24, '#00f0ff', 'DRIVE FORCE');
-                    drawAngleArc(j.rHip, j.rKnee, j.lKnee, 22, '#ffb703', 'HIP FLEX');
+                    drawVectorArrow(j.rAnkle.x, j.rAnkle.y, 36, -24, '#00f0ff', 'PUSH');
+                    drawAngleArc(j.rHip, j.rKnee, j.lKnee, 22, '#ffb703', 'KNEE UP');
                 } else if (progress >= 35 && progress < 60) {
                     // Front foot braking force & hip-shoulder separation
-                    drawVectorArrow(j.lAnkle.x, j.lAnkle.y, -28, -44, '#10b981', '2.3x BW BRAKE');
-                    drawVectorArrow(j.pelvis.x, j.pelvis.y, 38, -8, '#00f0ff', 'PELVIC ROT');
-                    drawAngleArc(j.lKnee, j.lHip, j.lAnkle, 20, '#10b981', '142°');
+                    drawVectorArrow(j.lAnkle.x, j.lAnkle.y, -28, -44, '#10b981', 'FRONT FOOT BRAKES');
+                    drawVectorArrow(j.pelvis.x, j.pelvis.y, 38, -8, '#00f0ff', 'HIPS TURN');
+                    drawAngleArc(j.lKnee, j.lHip, j.lAnkle, 20, '#10b981', 'KNEE');
                 } else if (progress >= 60 && progress < 80) {
                     // Peak External Rotation (Layback) & Valgus Torque
-                    drawVectorArrow(j.rElbow.x, j.rElbow.y, -26, -22, '#ff2a5f', '118 Nm VALGUS');
-                    drawVectorArrow(j.rShoulder.x, j.rShoulder.y, 40, -14, '#ffb703', '178° LAYBACK');
-                    drawAngleArc(j.rElbow, j.rShoulder, j.rWrist, 18, '#ff2a5f', '90°');
+                    drawVectorArrow(j.rElbow.x, j.rElbow.y, -26, -22, '#ff2a5f', 'ELBOW STRESS');
+                    drawVectorArrow(j.rShoulder.x, j.rShoulder.y, 40, -14, '#ffb703', 'ARM STRETCH');
+                    drawAngleArc(j.rElbow, j.rShoulder, j.rWrist, 18, '#ff2a5f', 'ELBOW');
                 } else {
                     // Ball Release & Arm Deceleration
                     drawVectorArrow(j.ball.x, j.ball.y, 46, -4, '#00f0ff', state.vel + ' MPH');
-                    drawVectorArrow(j.rShoulder.x, j.rShoulder.y, -32, -16, '#ff2a5f', '1,050N DECEL');
-                    drawAngleArc(j.rElbow, j.rShoulder, j.rWrist, 20, '#00f0ff', '158° EXT');
+                    drawVectorArrow(j.rShoulder.x, j.rShoulder.y, -32, -16, '#ff2a5f', 'SLOW ARM');
+                    drawAngleArc(j.rElbow, j.rShoulder, j.rWrist, 20, '#00f0ff', 'ARM');
                 }
 
                 ctx.restore();
@@ -1311,7 +1313,7 @@
                 document.getElementById('canvasPhaseTitle').textContent = state.shortTitle;
                 document.getElementById('timeReadout').textContent = state.time;
                 document.getElementById('velocityReadout').textContent = state.vel + ' MPH';
-                document.getElementById('telemetryPercent').textContent = 'PROGRESS: ' + Math.round(progress) + '%';
+                document.getElementById('telemetryPercent').textContent = 'PITCH: ' + Math.round(progress) + '%';
 
                 document.getElementById('detailTitle').textContent = state.title;
                 document.getElementById('detailDescription').textContent = state.desc;
@@ -1326,7 +1328,7 @@
                 document.getElementById('metricTorque').textContent = state.torque + ' Nm';
                 document.getElementById('barTorque').style.width = Math.min(100, (state.torque / 125) * 100) + '%';
 
-                document.getElementById('metricGroundForce').textContent = state.groundForce + 'x BW';
+                document.getElementById('metricGroundForce').textContent = state.groundForce + 'x body wt';
                 document.getElementById('barGroundForce').style.width = Math.min(100, (parseFloat(state.groundForce) / 2.6) * 100) + '%';
 
                 // Highlight active phase preset button
@@ -1372,13 +1374,13 @@
                 speedMode = (speedMode + 1) % 3;
                 if (speedMode === 0) {
                     playbackSpeed = 0.28;
-                    speedBtn.textContent = '0.5x SLO-MO';
+                    speedBtn.textContent = '0.5x SLOW';
                 } else if (speedMode === 1) {
                     playbackSpeed = 0.12;
-                    speedBtn.textContent = '0.2x FRAME';
+                    speedBtn.textContent = '0.2x VERY SLOW';
                 } else {
                     playbackSpeed = 0.65;
-                    speedBtn.textContent = '1.0x REALTIME';
+                    speedBtn.textContent = '1.0x NORMAL';
                 }
             });
 
@@ -1424,7 +1426,7 @@
                 skeletalLegend.hidden = !isSkeletal;
                 skeletalHint.hidden = !isSkeletal;
                 analysisToggles.hidden = !isSkeletal;
-                simulatorDisplay.classList.toggle('lg:col-span-8', isSkeletal);
+                simulatorDisplay.classList.toggle('lg:col-span-9', isSkeletal);
                 simulatorDisplay.classList.toggle('lg:col-span-12', !isSkeletal);
                 labWorkspace.classList.toggle('lg:grid-cols-12', isSkeletal);
                 labWorkspace.classList.toggle('lg:grid-cols-1', !isSkeletal);
@@ -1436,7 +1438,7 @@
                 degromVideoBtn.className = mode === 'degrom' ? activeClass : inactiveClass;
                 coleVideoBtn.className = mode === 'cole' ? activeClass : inactiveClass;
 
-                if (isSkeletal) render();
+                if (isSkeletal) resizeCanvas();
             }
 
             skeletalViewBtn.addEventListener('click', () => setViewMode('skeletal'));
@@ -1451,7 +1453,7 @@
 
             toggleVectorsBtn.addEventListener('click', () => {
                 showVectors = !showVectors;
-                toggleVectorsBtn.innerHTML = `<i class="fa-solid fa-arrows-up-down-left-right mr-1.5"></i>Force Vectors: ${showVectors ? 'ON' : 'OFF'}`;
+                toggleVectorsBtn.innerHTML = `<i class="fa-solid fa-arrows-up-down-left-right mr-1.5"></i>Arrows: ${showVectors ? 'ON' : 'OFF'}`;
                 toggleVectorsBtn.className = showVectors 
                     ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-cyan/20 text-lab-cyan border border-lab-cyan/40 transition-all'
                     : 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-800 text-slate-400 border border-slate-700 transition-all';
@@ -1460,7 +1462,7 @@
 
             toggleAnglesBtn.addEventListener('click', () => {
                 showAngles = !showAngles;
-                toggleAnglesBtn.innerHTML = `<i class="fa-solid fa-compass-drafting mr-1.5"></i>Joint Angles: ${showAngles ? 'ON' : 'OFF'}`;
+                toggleAnglesBtn.innerHTML = `<i class="fa-solid fa-compass-drafting mr-1.5"></i>Angles: ${showAngles ? 'ON' : 'OFF'}`;
                 toggleAnglesBtn.className = showAngles 
                     ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-cyan/20 text-lab-cyan border border-lab-cyan/40 transition-all'
                     : 'px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-lab-800 text-slate-400 border border-slate-700 transition-all';
